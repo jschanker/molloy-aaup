@@ -1,18 +1,20 @@
-import { useState, useEffect } from 'react';
-import axios from 'axios';
-import { useSearchParams } from 'react-router-dom';
+import { useState, useEffect } from "react";
+import axios from "axios";
+import { useSearchParams } from "react-router-dom";
 
 export default function Contact() {
   const [searchParams] = useSearchParams();
-  const topic = searchParams.get('topic');
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [message, setMessage] = useState('');
+  const topic = searchParams.get("topic");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
   const [subject, setSubject] = useState(
-    topic === 'union-volunteer' ? 'Volunteer to form union chapter inquiry' : ''
+    topic === "union-volunteer"
+      ? "Volunteer to form union chapter inquiry"
+      : "",
   );
   const [didSubmit, setDidSubmit] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
 
   useEffect(() => {
@@ -20,17 +22,17 @@ export default function Contact() {
       console.log({ name, subject, email, message });
       axios
         .post(
-          'https://script.google.com/macros/s/AKfycbx6ObhtKM-67JBT07acgCpRVjvL1At_-3Ji1B8uDBtn9CYbbX8KsFo7MPje6hAKcoJHdw/exec',
+          "https://script.google.com/macros/s/AKfycbx6ObhtKM-67JBT07acgCpRVjvL1At_-3Ji1B8uDBtn9CYbbX8KsFo7MPje6hAKcoJHdw/exec",
           {
             name,
             email,
             subject,
             message,
           },
-          { headers: { 'content-type': 'application/x-www-form-urlencoded' } }
+          { headers: { "content-type": "application/x-www-form-urlencoded" } },
         )
         .then(function (response) {
-          if (response.data?.toString() !== '200') {
+          if (response.data?.toString() !== "200") {
             setError(response.data);
           } else {
             setSent(true);
@@ -50,7 +52,11 @@ export default function Contact() {
         <>
           <p>
             Questions or problems for us? Fill out the below form, and we'll get
-            back to you.
+            back to you.{" "}
+            <strong>
+              Your name and e-mail are optional if you want to provide anonymous
+              feedback.
+            </strong>
           </p>
           <br />
           <label htmlFor="name">Name</label>: &nbsp;
@@ -93,11 +99,11 @@ export default function Contact() {
         </>
       ) : (
         <p>
-          {error.toString() === '401'
-            ? 'Sorry, you are not authorized to send e-mails at this time.'
+          {error.toString() === "401"
+            ? "Sorry, you are not authorized to send e-mails at this time."
             : error ||
               (sent &&
-                'Thank you for your message. We will get back to you soon.')}
+                "Thank you for your message. We will get back to you soon.")}
         </p>
       )}
       <br />
